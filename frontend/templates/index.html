@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Conde Sucos - Cardápio digital">
+
+    <title>Conde Sucos | Cardápio Digital</title>
+
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- JavaScript principal -->
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="header">
+
+        <div class="header-container">
+
+            <a href="#" class="logo" aria-label="Conde Sucos - Início">
+                <span class="logo-coroa">♛</span>
+                <span class="logo-text">
+                    CONDE
+                    <small>SUCOS</small>
+                </span>
+            </a>
+
+            <div class="header-info">
+                <span>🥤 Sabor e qualidade para você!</span>
+            </div>
+
+            <button class="cart-button" id="open-cart" type="button" aria-label="Abrir carrinho">
+
+                <span>🛍️</span>
+                <span class="cart-label">Meu pedido</span>
+
+                <span class="cart-count" id="cart-count">0</span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- APRESENTAÇÃO -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">BEM-VINDO AO CONDE SUCOS</span>
+
+                <h1>
+                    Seu momento de
+                    <span>sabor começa aqui!</span>
+                </h1>
+
+                <p>
+                    Escolha seus favoritos e faça seu pedido
+                    de maneira rápida e prática.
+                </p>
+
+                <a href="#cardapio" class="hero-button">
+                    Ver cardápio
+                </a>
+
+            </div>
+
+            <div class="hero-image">
+                <!-- Imagem provisória: substituir posteriormente -->
+                <img src="https://images.unsplash.com/photo-1613478223719-2ab802602423?w=700"
+                    alt="Suco natural de frutas">
+            </div>
+
+        </section>
+
+
+        <!-- NAVEGAÇÃO DE CATEGORIAS -->
+        <nav class="category-nav" aria-label="Categorias do cardápio">
+
+            <div class="category-container">
+
+                <a href="#sucos" class="category-link active">
+                    🥤 Sucos
+                </a>
+
+                <a href="#vitaminas" class="category-link">
+                    🍌 Vitaminas
+                </a>
+
+                <a href="#acai" class="category-link">
+                    🍇 Açaí
+                </a>
+
+                <a href="#sanduiches" class="category-link">
+                    🥪 Sanduíches
+                </a>
+
+                <a href="#salgados" class="category-link">
+                    🥐 Salgados
+                </a>
+
+                <a href="#outros" class="category-link">
+                    🍰 Outros
+                </a>
+
+            </div>
+
+        </nav>
+
+
+        <!-- CARDÁPIO -->
+        <section class="menu-section" id="cardapio">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-tag">NOSSO CARDÁPIO</span>
+                    <h2>Escolha seus favoritos</h2>
+                    <p>Produtos demonstrativos para montagem da interface.</p>
+                </div>
+
+            </div>
+
+
+            <!-- SUCOS -->
+            <section class="product-category" id="sucos">
+
+                <div class="category-heading">
+                    <h3>🥤 Sucos Naturais</h3>
+                    <p>Refrescantes e preparados com frutas.</p>
+                </div>
+
+                <div class="product-grid">
+
+                    <article class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500"
+                            alt="Suco de laranja" class="product-image">
+
+                        <div class="product-info">
+                            <h4>Suco de Laranja</h4>
+                            <p>Suco natural de laranja.</p>
+
+                            <div class="product-footer">
+                                <strong>R$ 9,00</strong>
+
+                                <button class="add-button" type="button" data-product-id="1">
+                                    + Adicionar
+                                </button>
+                            </div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1546173159-315724a31696?w=500" alt="Suco de morango"
+                            class="product-image">
+
+                        <div class="product-info">
+                            <h4>Suco de Morango</h4>
+                            <p>Morango batido e refrescante.</p>
+
+                            <div class="product-footer">
+                                <strong>R$ 10,00</strong>
+
+                                <button class="add-button" type="button" data-product-id="2">
+                                    + Adicionar
+                                </button>
+                            </div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1622597467836-f3285f2131b8?w=500" alt="Suco verde"
+                            class="product-image">
+
+                        <div class="product-info">
+                            <h4>Suco Verde</h4>
+                            <p>Combinação refrescante de vegetais e frutas.</p>
+
+                            <div class="product-footer">
+                                <strong>R$ 12,00</strong>
+
+                                <button class="add-button" type="button" data-product-id="3">
+                                    + Adicionar
+                                </button>
+                            </div>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- VITAMINAS -->
+            <section class="product-category" id="vitaminas">
+
+                <div class="category-heading">
+                    <h3>🍌 Vitaminas</h3>
+                    <p>Uma opção cremosa para o seu dia.</p>
+                </div>
+
+                <div class="product-grid">
+
+                    <article class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=500"
+                            alt="Vitamina de banana" class="product-image">
+
+                        <div class="product-info">
+                            <h4>Vitamina de Banana</h4>
+                            <p>Banana batida com leite.</p>
+
+                            <div class="product-footer">
+                                <strong>R$ 12,00</strong>
+
+                                <button class="add-button" type="button" data-product-id="4">
+                                    + Adicionar
+                                </button>
+                            </div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1570696516188-ade861b84a49?w=500"
+                            alt="Vitamina de morango" class="product-image">
+
+                        <div class="product-info">
+                            <h4>Vitamina de Morango</h4>
+                            <p>Morango com leite, cremosa e gelada.</p>
+
+                            <div class="product-footer">
+                                <strong>R$ 13,00</strong>
+
+                                <button class="add-button" type="button" data-product-id="5">
+                                    + Adicionar
+                                </button>
+                            </div>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- AÇAÍ -->
+            <section class="product-category" id="acai">
+
+                <div class="category-heading">
+                    <h3>🍇 Açaí</h3>
+                    <p>Uma pausa deliciosa para qualquer hora.</p>
+                </div>
+
+                <div class="product-grid">
+
+                    <article class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?w=500"
+                            alt="Açaí com frutas" class="product-image">
+
+                        <div class="product-info">
+                            <h4>Açaí Tradicional</h4>
+                            <p>Açaí com acompanhamentos básicos.</p>
+
+                            <div class="product-footer">
+                                <strong>R$ 16,00</strong>
+
+                                <button class="add-button" type="button" data-product-id="6">
+                                    + Adicionar
+                                </button>
+                            </div>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- SANDUÍCHES -->
+            <section class="product-category" id="sanduiches">
+
+                <div class="category-heading">
+                    <h3>🥪 Sanduíches</h3>
+                    <p>Opções práticas para matar a fome.</p>
+                </div>
+
+                <div class="product-grid">
+
+                    <article class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500"
+                            alt="Sanduíche natural" class="product-image">
+
+                        <div class="product-info">
+                            <h4>Sanduíche Natural</h4>
+                            <p>Pão, frango desfiado e salada.</p>
+
+                            <div class="product-footer">
+                                <strong>R$ 14,00</strong>
+
+                                <button class="add-button" type="button" data-product-id="7">
+                                    + Adicionar
+                                </button>
+                            </div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1553909489-cd47e0ef937f?w=500" alt="Sanduíche misto"
+                            class="product-image">
+
+                        <div class="product-info">
+                            <h4>Misto Quente</h4>
+                            <p>Pão, queijo e presunto.</p>
+
+                            <div class="product-footer">
+                                <strong>R$ 11,00</strong>
+
+                                <button class="add-button" type="button" data-product-id="8">
+                                    + Adicionar
+                                </button>
+                            </div>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- SALGADOS -->
+            <section class="product-category" id="salgados">
+
+                <div class="category-heading">
+                    <h3>🥐 Salgados</h3>
+                    <p>Para acompanhar seu suco favorito.</p>
+                </div>
+
+                <div class="product-grid">
+
+                    <article class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500" alt="Coxinha"
+                            class="product-image">
+
+                        <div class="product-info">
+                            <h4>Coxinha de Frango</h4>
+                            <p>Massa crocante com recheio de frango.</p>
+
+                            <div class="product-footer">
+                                <strong>R$ 8,00</strong>
+
+                                <button class="add-button" type="button" data-product-id="9">
+                                    + Adicionar
+                                </button>
+                            </div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=500" alt="Pastel"
+                            class="product-image">
+
+                        <div class="product-info">
+                            <h4>Pastel de Queijo</h4>
+                            <p>Pastel frito com recheio de queijo.</p>
+
+                            <div class="product-footer">
+                                <strong>R$ 9,00</strong>
+
+                                <button class="add-button" type="button" data-product-id="10">
+                                    + Adicionar
+                                </button>
+                            </div>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- OUTROS -->
+            <section class="product-category" id="outros">
+
+                <div class="category-heading">
+                    <h3>🍰 Outros</h3>
+                    <p>Mais opções para acompanhar seu pedido.</p>
+                </div>
+
+                <div class="product-grid">
+
+                    <article class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500"
+                            alt="Fatia de bolo" class="product-image">
+
+                        <div class="product-info">
+                            <h4>Fatia de Bolo</h4>
+                            <p>Bolo caseiro, sabor demonstrativo.</p>
+
+                            <div class="product-footer">
+                                <strong>R$ 8,00</strong>
+
+                                <button class="add-button" type="button" data-product-id="11">
+                                    + Adicionar
+                                </button>
+                            </div>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- BOTÃO FLUTUANTE DO CARRINHO -->
+    <button class="floating-cart" id="floating-cart" type="button" aria-label="Abrir meu pedido">
+
+        🛍️
+        <span id="floating-cart-count">0</span>
+
+    </button>
+
+
+    <!-- FUNDO DO CARRINHO -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+
+    <!-- PAINEL DO CARRINHO -->
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Meu pedido" aria-hidden="true">
+
+        <div class="cart-header">
+
+            <div>
+                <span class="section-tag">SEU PEDIDO</span>
+                <h2>Meu carrinho</h2>
+            </div>
+
+            <button class="close-cart" id="close-cart" type="button" aria-label="Fechar carrinho">
+                &times;
+            </button>
+
+        </div>
+
+
+        <div class="cart-items" id="cart-items">
+
+            <div class="empty-cart">
+                <span>🛍️</span>
+                <h3>Seu carrinho está vazio</h3>
+                <p>Adicione seus produtos favoritos para começar.</p>
+            </div>
+
+        </div>
+
+
+
+        <div class="cart-footer">
+
+            <div class="cart-field">
+                <label for="customer-name">Seu nome</label>
+                <input type="text" id="customer-name" name="customer_name" placeholder="Digite seu nome" maxlength="80"
+                    required>
+            </div>
+
+            <div class="cart-field">
+                <label for="order-notes">Observações do pedido</label>
+                <textarea id="order-notes" name="notes" placeholder="Ex.: sem açúcar, pouco gelo..." maxlength="500"
+                    rows="3"></textarea>
+            </div>
+
+            <div class="cart-total">
+                <span>Total</span>
+                <strong id="cart-total">R$ 0,00</strong>
+            </div>
+
+            <button class="checkout-button" id="checkout-button" type="button" disabled>
+                Finalizar pedido
+            </button>
+
+            <p class="cart-disclaimer">
+                O pagamento será realizado no estabelecimento.
+            </p>
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-logo">
+                <span>CONDE SUCOS</span>
+                <p>Sabor e qualidade para você.</p>
+            </div>
+
+            <div class="footer-info">
+                <p>Cardápio digital</p>
+                <p>© Conde Sucos</p>
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
