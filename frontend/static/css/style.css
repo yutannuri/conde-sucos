@@ -613,3 +613,52 @@ a:focus-visible {
 .cart-field textarea::placeholder {
     color: #9CA3AF;
 }
+
+
+/* =========================================
+   AJUSTE MOBILE — CARROSSEL DE CATEGORIAS
+   ========================================= */
+
+/* O HTML agrupa os links dentro de .category-container.
+   O container interno precisa ser uma linha flexível para
+   permitir a rolagem horizontal pelo toque. */
+.category-nav {
+    display: block;
+    width: 90%;
+    max-width: 1200px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+}
+
+.category-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.category-nav .category-container {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 10px;
+    width: max-content;
+    min-width: 100%;
+}
+
+.category-nav .category-link {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    scroll-snap-align: start;
+}
+
+/* Em telas maiores, centraliza quando todas as categorias couberem. */
+@media (min-width: 900px) {
+    .category-nav .category-container {
+        justify-content: center;
+    }
+}
